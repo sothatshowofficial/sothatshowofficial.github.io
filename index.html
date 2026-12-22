@@ -20,7 +20,7 @@
 <style>@font-face{font-family:Cond;src:url(assets/cond.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Txt;src:url(assets/text.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
 @font-face{font-family:CondF;src:local("HelveticaNeue-CondensedBold"),local("Arial Narrow Bold"),local("Roboto Condensed Bold");size-adjust:96%}
-:root{--ink:#0b0b0c;--paper:#f4f5f6;--hot:#f2541b;--g:20px;--vh:100svh;--h:clamp(58px,19.2vw,96px)}
+:root{--ink:#050505;--paper:#f7f5ee;--hot:#ffd21e;--on:#0b0b0c;--g:20px;--vh:100svh;--h:clamp(58px,19.2vw,96px)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--ink);color:var(--paper);font:400 18px/1.42 Txt,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -35,13 +35,13 @@ h1,h2{font-size:var(--h)}
 /* the reels' own caption pill */
 .cap .w{position:relative;display:inline-block;z-index:0}
 .cap .w::before{content:"";position:absolute;z-index:-1;inset:0 -.075em -.07em;border-radius:.11em;background:var(--hot);opacity:0;transform:scale(.86)}
-.cap .w.on{color:#fff}
+.cap .w.on{color:var(--on)}
 .cap .w.on::before{opacity:1;transform:none;transition:transform .16s cubic-bezier(.2,1.6,.5,1)}
-.btn{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:62px;padding:0 20px;border-radius:12px;background:var(--hot);color:#fff;font-weight:650;font-size:21px;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .12s}
+.btn{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:62px;padding:0 20px;border-radius:12px;background:var(--hot);color:var(--on);font-weight:650;font-size:21px;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .12s}
 .btn:active{transform:scale(.98)}
 .btn span{white-space:nowrap}
 .btn s{font-size:.8em;opacity:.85}
-.btn.dark{background:var(--ink)}
+.btn.dark{background:var(--ink);color:var(--paper)}
 .fine{font-size:15px;line-height:1.45;opacity:.8}
 .top{position:absolute;z-index:20;inset:0 0 auto;display:flex;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 16px) var(--g) 0;font-weight:650;font-size:17px}
 .top a{text-decoration:none;text-shadow:0 1px 10px rgb(0 0 0/.55)}
@@ -55,18 +55,19 @@ h1,h2{font-size:var(--h)}
 .herotext p{margin:14px 0 16px;font-size:18px;line-height:1.36}
 .herotext small{display:block;margin-top:11px;font-size:14.5px;line-height:1.35;opacity:.86}
 /* same shot: bad 3D, then good 3D */
-.swap{height:calc(var(--vh)*3.5);background:#000}
+.swap{height:calc(var(--vh)*2.9);background:#000}
 .stage{position:sticky;top:0;height:var(--vh);overflow:hidden}
 .lay{position:absolute;inset:0;overflow:hidden;isolation:isolate}
 .lay video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .good{background:#7f8fb0}
-.bad{background:#eff4f8;color:var(--ink)}
+.bad{background:#cfdcea;color:var(--ink)}
 .good::after{content:"";position:absolute;inset:54% 0 0;background:linear-gradient(transparent,rgb(10 16 34/.8) 60%)}
 .say{position:absolute;z-index:2;inset:auto var(--g) calc(var(--vh)*.05)}
 .big{font-size:clamp(58px,18.4vw,96px)}
 .say p+p{margin-top:12px;font-size:18px;line-height:1.36}
 .good .say{bottom:calc(var(--vh)*.115)}
 .bad .say{transition:opacity .25s}
+.chip{position:absolute;z-index:3;left:var(--g);top:calc(env(safe-area-inset-top) + 18px);padding:7px 11px 6px;border-radius:8px;background:var(--ink);color:var(--paper);font-weight:650;font-size:17px;line-height:1}
 .noted .say{opacity:0}
 .notes{position:absolute;z-index:3;inset:auto var(--g) calc(var(--vh)*.045);display:grid;gap:9px;justify-items:end}
 .notes p{max-width:88%;padding:13px 16px;border-radius:20px 20px 5px 20px;background:var(--ink);color:#fff;font-size:18px;line-height:1.3;opacity:0;transform:translateY(24px) scale(.96);transform-origin:100% 100%;transition:opacity .22s,transform .3s cubic-bezier(.2,1.3,.4,1)}
@@ -88,6 +89,7 @@ h1,h2{font-size:var(--h)}
 .art strong{display:block;margin:9px 0 2px;font:400 43px/.95 Cond,CondF,sans-serif}
 .lead{font-size:23px;line-height:1.3;max-width:24em}
 .ptext{margin-top:52px}
+.ptext .fine{margin-top:26px}
 blockquote{margin:38px 0 30px;font-size:27px;line-height:1.24;font-weight:500}
 cite{display:block;margin-top:12px;font-size:16px;font-style:normal;font-weight:400;opacity:.75}
 .wall{height:calc(var(--vh)*2.4);background:var(--paper);color:var(--ink)}
@@ -96,23 +98,26 @@ cite{display:block;margin-top:12px;font-size:16px;font-style:normal;font-weight:
 .pages{width:100%;height:auto}
 .cover{position:absolute}
 .walltext{position:absolute;inset:auto var(--g) calc(var(--vh)*.09);opacity:0;transform:translateY(20px);transition:.4s}
-.wallstage::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(rgb(244 245 246/0),var(--paper) 42%);opacity:0;transition:.4s}
+.wallstage::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(rgb(247 245 238/0),var(--paper) 42%);opacity:0;transition:.4s}
 .out .walltext{opacity:1;transform:none;z-index:2}
 .out::after{opacity:1!important}
 .toc{background:var(--paper);color:var(--ink);padding:10px var(--g) 92px}
 .toc li{display:flex;justify-content:space-between;align-items:baseline;gap:22px;padding:15px 0;border-top:1px solid rgb(0 0 0/.18)}
 .toc b{font-weight:500;font-size:22px;line-height:1.22}
-.toc i{font:400 30px/1 Cond,CondF,sans-serif;color:var(--hot)}
+.toc i{font:400 27px/1 Cond,CondF,sans-serif;font-style:normal;min-width:1.7em;padding:3px 0 1px;text-align:center;border-radius:6px;background:var(--hot);color:var(--on)}
 .toc p{margin-top:24px;font-size:18px;opacity:.86}
 .need{background:var(--ink);color:var(--paper);padding:88px var(--g)}
 .need dl{margin:34px 0 30px}
 .need dt{font-weight:650;font-size:25px;line-height:1.15}
 .need dd{margin:5px 0 26px;font-size:19px}
-.buy{background:var(--hot);color:#fff;padding:70px var(--g) 64px}
+.buy{background:var(--hot);color:var(--on);padding:70px var(--g) 64px}
 .price{line-height:1}
 .price s{display:block;font-size:26px;opacity:.9}
 .price span{display:block;font-size:min(39vw,330px);line-height:.8;margin:10px 0 0 -.02em}
-.buy .lead{margin-top:26px}
+.buy .lead{margin-top:26px;font-size:21px}
+.buy ul{margin:14px 0;padding:0;list-style:none}
+.buy li{line-height:1.35}
+.buy ul li{padding:9px 0;border-top:1px solid rgb(0 0 0/.22);font-weight:550}
 .buy .btn{margin:28px 0 30px;min-height:70px;font-size:24px;justify-content:center}
 .next{counter-reset:n;margin-bottom:26px}
 .next li{counter-increment:n;position:relative;padding:0 0 12px 34px;font-size:18px;line-height:1.35}
@@ -135,9 +140,9 @@ footer>p a{margin-right:18px}
 footer summary{font-size:16px;font-weight:400;padding:14px 30px 14px 0}
 footer summary::after{top:6px}
 footer .c{padding-top:22px;opacity:.6}
-.bar{position:fixed;z-index:30;inset:auto 0 0;padding:9px 12px calc(env(safe-area-inset-bottom) + 9px);transform:translateY(110%);transition:transform .28s,visibility .28s;visibility:hidden}
+.bar{position:fixed;z-index:30;inset:auto 0 0;background:var(--ink);padding:9px 12px calc(env(safe-area-inset-bottom) + 9px);transform:translateY(110%);transition:transform .28s,visibility .28s;visibility:hidden}
 .bar.show{transform:none;visibility:visible}
-.bar .btn{min-height:56px;box-shadow:0 6px 26px rgb(0 0 0/.35)}
+.bar .btn{min-height:56px;box-shadow:none}
 @media(min-width:860px){
 :root{--g:max(48px,calc((100vw - 1240px)/2));--h:clamp(84px,8.2vw,136px)}
 body{font-size:19px}
@@ -154,7 +159,8 @@ body{font-size:19px}
 .good::after{display:none}
 .good .say{bottom:0}
 .good{background:#1a2547}
-.bad{background:#fff}
+.bad{background:#cfdcea}
+.chip{display:none}
 .say{inset:0 auto 0 var(--g);width:min(44vw,620px);display:flex;flex-direction:column;justify-content:center}
 .big{font-size:clamp(96px,10vw,168px)}
 .say p+p{font-size:24px;max-width:20em;margin-top:22px}
@@ -163,6 +169,7 @@ body{font-size:19px}
 .worlds>h2{padding-bottom:70px}
 .w-p{height:var(--vh)}
 .w-p video{left:auto;right:0;width:62%}
+.candy video{object-position:50% 22%}
 .w-p::after{display:none}
 .w-p div{inset:0 auto 0 var(--g);width:30vw;display:flex;flex-direction:column;justify-content:center}
 .w-p h3{font-size:clamp(84px,8.2vw,140px)}
@@ -192,13 +199,14 @@ blockquote{font-size:36px;max-width:17em}
 .buy .lead{margin-top:6px}
 .faq details,.faq h2{max-width:860px}
 .last .btn{width:430px}
-.bar{left:auto;width:360px;padding:0 22px 22px}
+.bar{left:auto;width:360px;padding:0 22px 22px;background:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-height:700px) and (max-width:859px){.hero::after{inset:8% 0 0}}
 </style>
 </head>
 <body>
-<header class="top"><a href="#top" class="mark" aria-label="So. That's. How.">So. That's. How.</a><a class="topbuy" data-buy="top" href="https://whop.com/checkout/plan_CLgCHxTwFeNTi">Get the guide</a></header>
+<header class="top"><a href="#top" class="mark" aria-label="So. That's. How.">@so.thats.how</a><a class="topbuy" data-buy="top" href="https://whop.com/checkout/plan_CLgCHxTwFeNTi">Get the guide</a></header>
 
 <main id="top">
 <section class="hero" id="hero">
@@ -218,35 +226,34 @@ blockquote{font-size:36px;max-width:17em}
 <section class="swap" id="peel" aria-label="The same shot in bad 3D and in good 3D">
   <div class="stage">
     <div class="lay good"><video id="vg" data-rate=".75" data-src="assets/snow_good.mp4" poster="assets/snow_good.webp" muted playsinline loop preload="none" aria-label="Snowboard shot from our reel"></video>
-      <div class="say"><p class="big">Same shot, good 3D.</p><p>You say what's wrong, Claude fixes it. The guide shows you what to look for and how to say it.</p></div></div>
+      <div class="say"><p class="big">Same shot, good 3D.</p><p>It took many rounds of notes, not three. The guide shows you what to look for and how to say it.</p></div></div>
     <div class="lay bad"><video id="vb" data-rate=".75" data-src="assets/snow_bad.mp4" poster="assets/snow_bad.webp" muted playsinline loop preload="none" aria-label="The same shot in bad 3D"></video>
-      <div class="notes" aria-label="Notes to Claude"><p>The rider is made of boxes. Give them a padded jacket that folds.</p><p>The snow is flat white. I want bumps, old tracks and long shadows.</p><p>Low afternoon sun, coming from behind the trees.</p></div>
-      <div class="say"><p class="big">Bad 3D.</p><p>Boxes for arms, no light, no snow. We made this one bad on purpose.</p></div></div>
+      <b class="chip">Bad 3D</b>
+      <div class="notes" aria-label="Notes to Claude"><p>The rider is made of boxes. Give them a real jacket, a helmet and goggles.</p><p>The snow is flat white. I want bumps, old tracks and long shadows.</p><p>Low afternoon sun, coming from behind the trees.</p></div>
+      <div class="say"><p class="big">Bad 3D.</p><p>This is what we don't want. We made it bad on purpose, to show you the difference.</p></div></div>
     <i class="edge" aria-hidden="true"></i>
   </div>
 </section>
 
 <section class="worlds" id="worlds">
-  <h2 class="cap" data-key="3">Same chat, any subject.</h2>
-  <article class="w-p parachute"><video data-src="assets/parachute.mp4" poster="assets/parachute.webp" muted playsinline loop preload="none" aria-label="Parachute reel"></video><div><h3>Parachute.</h3><p>Pull one side and it turns that way.</p></div></article>
-  <article class="w-p candy"><video data-src="assets/candy.mp4" poster="assets/candy.webp" muted playsinline loop preload="none" aria-label="Cotton candy reel"></video><div><h3>Cotton candy.</h3><p>Hot syrup, thrown out through tiny holes.</p></div></article>
-  <article class="w-p earth"><video data-src="assets/earth.mp4" poster="assets/earth.webp" muted playsinline loop preload="none" aria-label="Satellite reel"></video><div><h3>Satellites.</h3><p>Always falling, always missing the ground.</p></div></article>
-  <article class="w-p balloon"><video data-src="assets/balloon.mp4" poster="assets/balloon.webp" muted playsinline loop preload="none" aria-label="Hot air balloon reel"></video><div><h3>Balloon.</h3><p>It lands, then folds over on the grass.</p></div></article>
-  <article class="w-p digger"><video data-src="assets/digger.mp4" poster="assets/digger.webp" muted playsinline loop preload="none" aria-label="Excavator reel"></video><div><h3>Excavator.</h3><p>The wrist turns all the way round.</p></div></article>
+  <h2 class="cap" data-key="3">Pick your own subject.</h2>
+  <article class="w-p parachute"><video data-src="assets/parachute.mp4" poster="assets/parachute.webp" muted playsinline loop preload="none" aria-label="Parachute reel"></video><div><h3>Parachute.</h3><p>Planning a camera move like this: page 38.</p></div></article>
+  <article class="w-p candy"><video data-src="assets/candy.mp4" poster="assets/candy.webp" muted playsinline loop preload="none" aria-label="Cotton candy reel"></video><div><h3>Cotton candy.</h3><p>Lighting it so it stands out: page 40.</p></div></article>
+  <article class="w-p balloon"><video data-src="assets/balloon.mp4" poster="assets/balloon.webp" muted playsinline loop preload="none" aria-label="Hot air balloon reel"></video><div><h3>Balloon.</h3><p>Finding a subject people share: page 18.</p></div></article>
+  <article class="w-p digger"><video data-src="assets/digger.mp4" poster="assets/digger.webp" muted playsinline loop preload="none" aria-label="Excavator reel"></video><div><h3>Excavator.</h3><p>Getting a model that looks real: page 35.</p></div></article>
 </section>
 
 <section class="proof" id="proof">
   <figure class="art"><div class="frame"><video data-src="assets/dish.mp4" poster="assets/dish.webp" muted playsinline loop preload="none" aria-label="The dishwasher reel"></video></div>
   <figcaption><b>Dishwasher</b>3D reel, 101 seconds, October 2026<strong>10,470,842 views</strong>on Instagram. 99.5% of them came from people who didn't follow us.</figcaption></figure>
   <div class="ptext"><p class="lead">All our reels together have passed 23 million views on Instagram and TikTok since October. We started from zero. More than 180,000 people follow us now.</p>
-  <blockquote>“Now try explaining this to my Hispanic mom who refuses to use the dishwasher…”<cite>Comment on that reel, 23.7K likes</cite></blockquote>
   <p class="fine">These are our own results. Nobody can promise you views, and this guide doesn't.</p></div>
 </section>
 
 <section class="wall" id="book">
   <div class="wallstage">
     <div class="sheet" id="sheet"><img class="pages" data-src="assets/pages.webp" alt="All 64 pages of the guide, too small to read"><img class="cover" data-src="assets/cover.webp" alt="Cover of The 3D Reel Playbook"></div>
-    <h2 class="cap walltext" data-key="1">All 64 pages, in the order you'll use them.</h2>
+    <h2 class="cap walltext" data-key="0">64 pages, from first idea to posted reel.</h2>
   </div>
 </section>
 
@@ -259,32 +266,34 @@ blockquote{font-size:36px;max-width:17em}
     <li><b>Write the script, then make the voice for free</b><i>28</i></li>
     <li><b>Get a model, camera and light that look real</b><i>35</i></li>
     <li><b>Add sound, give notes, export the video</b><i>42</i></li>
+    <li><b>Post it, then read your numbers</b><i>47</i></li>
     <li><b>20 things that go wrong, each with a fix to paste</b><i>50</i></li>
     <li><b>Put your own product in 3D</b><i>54</i></li>
+    <li><b>All the main prompts in one place</b><i>55</i></li>
   </ol>
-  <p>Every prompt is in a box, ready to copy. Later versions are free. People who bought version 1 already have version 3.</p>
+  <p>Every prompt is in a box, ready to copy. If we update the guide, you get the new version free.</p>
 </section>
 
 <section class="need" id="needs">
   <h2>What you need</h2>
   <dl>
     <dt>Claude Pro</dt><dd>About $20 a month, paid to Anthropic, not to us. You can cancel after one month.</dd>
-    <dt>A laptop or a phone</dt><dd>A laptop is faster. The phone app works too.</dd>
-    <dt>An evening</dt><dd>Two to two and a half hours for the first reel. Around 75 minutes by the third.</dd>
+    <dt>A laptop or a phone</dt><dd>Both work. On a phone the full video takes longer, because it is made on Claude's cloud computers and not on your own machine.</dd>
+    <dt>An evening</dt><dd>Two to two and a half hours for the first reel, longer on a phone. Around 75 minutes by the third. Your first one will look simpler than ours.</dd>
   </dl>
-  <p>The voice, the sounds and the 3D cost nothing extra. If you want someone to make the reel for you, this isn't it.</p>
+  <p>The voice, the sounds and the 3D cost nothing extra. The voice needs a free Google account. If you want someone to make the reel for you, this isn't it.</p>
 </section>
 
 <section class="buy" id="buy">
   <p class="price"><s>$34.99</s><span>$11.99</span></p>
-  <p class="lead">The 3D Reel Playbook, version 3. A 64‑page PDF. You pay once.</p>
+  <div class="lead"><p>The 3D Reel Playbook, a 64‑page PDF in simple English.</p><ul><li>Every step from idea to posted reel</li><li>Prompts to copy and paste</li><li>30 ideas to start from</li><li>20 common problems, each with a fix</li></ul><p>One payment. No subscription to us.</p></div>
   <a class="btn dark" data-buy="price" href="https://whop.com/checkout/plan_CLgCHxTwFeNTi">Buy the guide</a>
   <ol class="next">
-    <li>The button opens Whop, the shop that handles the payment.</li>
-    <li>It asks for your email, card, name and address. The price may show in your own currency.</li>
+    <li>The button opens Whop, the shop that takes the payment.</li>
+    <li>Pay with Apple Pay, Google Pay or a card. A card also needs your name and address. The price may show in your own currency.</li>
     <li>You get the PDF right after you pay.</li>
   </ol>
-  <p class="fine">All sales are final, because you get the whole PDF at once. If the file won't open or you were charged twice, email <a href="mailto:sothatshowmedia@gmail.com">sothatshowmedia@gmail.com</a> and we'll fix it.</p>
+  <p class="fine">All sales are final, because you get the whole PDF at once. If the file won't open or you were charged twice, email <a href="mailto:sothatshowmedia@gmail.com">sothatshowmedia@gmail.com</a> and we'll fix it. This doesn't limit your rights under the law where you live.</p>
 </section>
 
 <section class="faq" id="faq">
@@ -292,9 +301,10 @@ blockquote{font-size:36px;max-width:17em}
   <details><summary>I've never done 3D or code. Can I do this?</summary><p>Yes. You write normal sentences and Claude does the technical part. The setup pages take you through it step by step.</p></details>
   <details><summary>Can't I just ask Claude myself?</summary><p>You can, and you'll get something. The usual trouble is a boxy object, a camera that never sits still and no sound. The guide is what we learned fixing those on more than 60 reels.</p></details>
   <details><summary>Does it work with ChatGPT?</summary><p>No. The guide uses Claude Code, the part of Claude that builds the 3D and saves the video file. It comes with Claude Pro.</p></details>
+  <details><summary>Can I use the reels for my shop or for clients?</summary><p>Yes. The reels you make are yours to post, use in ads or sell to clients. Only the PDF can't be shared or resold. Page 54 shows how to put your own product in 3D.</p></details>
   <details><summary>Can I make reels in my language?</summary><p>Yes. Claude understands most languages, and the free voice tool speaks dozens of them. The guide itself is in simple English.</p></details>
   <details><summary>Will I hit Claude's usage limit?</summary><p>You might. Page 15 has the habit that saves the most usage. If you do hit it, your files stay where they are and you carry on later.</p></details>
-  <details><summary>How do I pay?</summary><p>By card on Whop. Apple Pay and Google Pay appear if your phone and browser support them. Tax may be added in some countries.</p></details>
+  <details><summary>How do I pay?</summary><p>On Whop, with a card, Apple Pay or Google Pay. You see the ones your phone supports. Tax may be added in some countries.</p></details>
 </section>
 
 <section class="last">
@@ -305,7 +315,7 @@ blockquote{font-size:36px;max-width:17em}
 
 <footer>
   <p><a href="https://www.instagram.com/so.thats.how/">Instagram</a> <a href="https://www.tiktok.com/@so.thats.how">TikTok</a> <a href="mailto:sothatshowmedia@gmail.com">Email us</a></p>
-  <details><summary>Terms</summary><p>The 3D Reel Playbook is a digital PDF guide, sold through Whop. It's for your own use: please don't resell, share or republish it. The guide teaches how to make 3D explainer reels with Claude. We don't promise views, followers or income. Claude is made by Anthropic; this guide is independent and not connected to them. We may update the guide and these terms.</p></details>
+  <details><summary>Terms</summary><p>The 3D Reel Playbook is a digital PDF guide, sold through Whop. The PDF is for your own use: please don't resell, share or republish it. The reels you make with it are yours. The guide teaches how to make 3D explainer reels with Claude. We don't promise views, followers or income. Claude is made by Anthropic; this guide is independent and not connected to them. We may update the guide and these terms.</p></details>
   <details><summary>Privacy</summary><p>This page has no forms and sets no cookies. We count visits and button taps with Umami, which doesn't identify you. When you tap Buy you leave this page, and Whop handles your payment and details under its own privacy policy. If you email us, we use your address only to reply.</p></details>
   <details><summary>Refunds</summary><p>All sales are final. The guide is a digital PDF that you receive at once. If you were charged twice, can't download your file, or the file is damaged, email us with your receipt and we'll fix it. Duplicate charges are refunded. This doesn't limit any rights you have under the consumer law where you live.</p></details>
   <p class="c">© 2026 So. That's. How.</p>
