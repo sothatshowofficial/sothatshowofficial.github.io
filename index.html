@@ -439,7 +439,7 @@ blockquote{font-size:36px;max-width:17em}
   <h2>The 3D Reel Playbook</h2>
   <div class="lead"><p>A 64‑page PDF in simple English.</p><ul><li>Every step from idea to posted reel</li><li>Prompts to copy and paste</li><li>30 ideas to start from</li><li>20 common problems, each with a fix</li></ul><div class="x offer"><div class="branch bl" aria-hidden="true"><img src="assets/x_side.webp" width="760" height="668" alt="" loading="lazy"></div><div class="branch br" aria-hidden="true"><img src="assets/x_side.webp" width="760" height="668" alt="" loading="lazy"></div><div class="sign gl"><i class="ch" aria-hidden="true"></i><div class="pane"><b>Christmas offer</b><em>Ends Monday, 28 December</em></div></div><div class="play" role="timer" aria-label="The Christmas offer ends on Monday 28 December at 11:59 pm, New York time"><canvas aria-hidden="true"></canvas><div class="ball"><b></b><small>days</small></div><div class="ball"><b></b><small>hours</small></div><div class="ball"><b></b><small>minutes</small></div><div class="ball"><b></b><small>seconds</small></div></div></div><p class="price"><s>$34.99</s> <b>$11.99</b>, one payment. No subscription to us.</p><p class="x ends">Ends 11:59 pm, New York time.</p></div>
   <a class="btn dark" data-buy="price" href="https://whop.com/checkout/plan_CLgCHxTwFeNTi">Buy the guide</a>
-  <p class="via">Instant download via whop.com</p>
+  <p class="via">Instant download via <span data-shop>whop.com</span></p>
   <div class="x scene" aria-hidden="true"><picture><source media="(min-width:860px)" srcset="assets/x_village_d.webp" width="2400" height="1200"><img src="assets/x_village_m.webp" width="1080" height="1500" alt="" loading="lazy"></picture><canvas></canvas></div>
   <p class="fine">All sales are final. A file won't open? Email <a href="mailto:sothatshowmedia@gmail.com">sothatshowmedia@gmail.com</a> and we'll fix it.</p>
 </section>
@@ -452,7 +452,7 @@ blockquote{font-size:36px;max-width:17em}
   <details><summary>Can I use the reels for my shop or for clients?</summary><p>Yes. The reels you make are yours to post, use in ads or sell to clients. Only the PDF can't be shared or resold. Page 54 shows how to put your own product in 3D.</p></details>
   <details><summary>Can I make reels in my language?</summary><p>Yes. Claude understands most languages, and the free voice tool speaks dozens of them. The guide itself is in simple English.</p></details>
   <details><summary>Will I hit Claude's usage limit?</summary><p>You might. Page 15 has the habit that saves the most usage. If you do hit it, your files stay where they are and you carry on later.</p></details>
-  <details><summary>How do I pay?</summary><p>On whop.com. You get everything right away. Tax may be added in some countries.</p></details>
+  <details><summary>How do I pay?</summary><p>On <span data-shop>whop.com</span>. You get everything right away. Tax may be added in some countries.</p></details>
 </section>
 
 <section class="last">
@@ -464,8 +464,8 @@ blockquote{font-size:36px;max-width:17em}
 
 <footer>
   <p><a href="https://www.instagram.com/so.thats.how/">Instagram</a> <a href="https://www.tiktok.com/@so.thats.how">TikTok</a> <a href="mailto:sothatshowmedia@gmail.com">Email us</a></p>
-  <details><summary>Terms</summary><p>The 3D Reel Playbook is a digital PDF guide, sold through Whop. The PDF is for your own use: please don't resell, share or republish it. The reels you make with it are yours. The guide teaches how to make 3D explainer reels with Claude. We don't promise views, followers or income. Claude is made by Anthropic; this guide is independent and not connected to them. We may update the guide and these terms.</p></details>
-  <details><summary>Privacy</summary><p>This page has no forms and sets no cookies. We count visits and button taps with Umami, which doesn't identify you. When you tap Buy you leave this page, and Whop handles your payment and details under its own privacy policy. If you email us, we use your address only to reply.</p></details>
+  <details><summary>Terms</summary><p>The 3D Reel Playbook is a digital PDF guide, sold through Gumroad and Whop. The PDF is for your own use: please don't resell, share or republish it. The reels you make with it are yours. The guide teaches how to make 3D explainer reels with Claude. We don't promise views, followers or income. Claude is made by Anthropic; this guide is independent and not connected to them. We may update the guide and these terms.</p></details>
+  <details><summary>Privacy</summary><p>This page has no forms and sets no cookies. We count visits and button taps with Umami, which doesn't identify you. When you tap Buy you leave this page, and the shop (Gumroad or Whop) handles your payment and details under its own privacy policy. If you email us, we use your address only to reply.</p></details>
   <details><summary>Refunds</summary><p>All sales are final. The guide is a digital PDF that you receive at once. If you were charged twice, can't download your file, or the file is damaged, email us with your receipt and we'll fix it. Duplicate charges are refunded. This doesn't limit any rights you have under the consumer law where you live.</p></details>
   <p class="c">© 2026 So. That's. How.</p>
 </footer>
@@ -479,9 +479,20 @@ var CHECKOUT='https://whop.com/checkout/plan_CLgCHxTwFeNTi';
 var m=location.search.match(/[?&]s=([a-z0-9-]{1,24})/i),src=m?m[1].toLowerCase():'';
 try{if(src)sessionStorage.setItem('pb_src',src);else src=sessionStorage.getItem('pb_src')||''}catch(e){}
 var T=function(n,d){try{if(W.umami)umami.track(n,Object.assign({src:src||'none',v:document.documentElement.className.indexOf('xmas')<0?'6':'x'},d))}catch(e){}};
+/* two shops (24 Dec): a normal browser buys on Gumroad; inside Instagram, TikTok, Facebook and other apps the buyer goes to Whop, because Gumroad shows a warning there.
+   Test: ?shop=gumroad or ?shop=whop. The code gives the Christmas price; when the offer ends the link goes out without it. */
+var UA=navigator.userAgent||'',INAPP=/Instagram|Barcelona|FBAN|FBAV|FB_IAB|musical_ly|TikTok|Bytedance|trill|Snapchat|Pinterest|LinkedInApp|; wv\)/i.test(UA)||(/iPhone|iPad|iPod/.test(UA)&&!/Safari\//.test(UA));
+var ask=location.search.match(/[?&]shop=(whop|gumroad)/),SHOP=ask?ask[1]:INAPP?'whop':'gumroad';
+function shopLink(at){
+  var utm='utm_source='+encodeURIComponent(src||'site')+'&utm_medium=site&utm_campaign='+(document.documentElement.className.indexOf('xmas')<0?'v6':'xmas26')+'&utm_content='+at;
+  if(SHOP==='whop')return CHECKOUT+'?'+utm;
+  return 'https://sothatshow.gumroad.com/l/3d-reel-playbook'+(W.X&&Date.now()<W.X.end?'/XMAS26':'')+'?wanted=true&'+utm;
+}
+$$('[data-shop]').forEach(function(e){e.textContent=SHOP+'.com'});
+(function(l){l.rel='preconnect';l.href=SHOP==='whop'?'https://whop.com':'https://sothatshow.gumroad.com';D.head.appendChild(l)})(D.createElement('link'));
 $$('[data-buy]').forEach(function(a){
-  a.href=CHECKOUT+'?utm_source='+encodeURIComponent(src||'site')+'&utm_medium=site&utm_campaign='+(document.documentElement.className.indexOf('xmas')<0?'v6':'xmas26')+'&utm_content='+a.dataset.buy;
-  a.addEventListener('click',function(){T('buy',{at:a.dataset.buy,store:'whop'})});
+  a.href=shopLink(a.dataset.buy);
+  a.addEventListener('click',function(){a.href=shopLink(a.dataset.buy);T('buy',{at:a.dataset.buy,store:SHOP})});
 });
 
 /* stage height is measured once, so the address bar can't make things jump */
