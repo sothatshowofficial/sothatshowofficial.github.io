@@ -483,6 +483,9 @@ var T=function(n,d){try{if(W.umami)umami.track(n,Object.assign({src:src||'none',
    Test: ?shop=gumroad or ?shop=whop. The code gives the Christmas price; when the offer ends the link goes out without it. */
 var UA=navigator.userAgent||'',INAPP=/Instagram|Barcelona|FBAN|FBAV|FB_IAB|musical_ly|TikTok|Bytedance|trill|Snapchat|Pinterest|LinkedInApp|; wv\)/i.test(UA)||(/iPhone|iPad|iPod/.test(UA)&&!/Safari\//.test(UA));
 var ask=location.search.match(/[?&]shop=(whop|gumroad)/),SHOP=ask?ask[1]:INAPP?'whop':'gumroad';
+/* iPhone + Instagram: ask once for the phone's own browser. Not official, so nothing depends on it */
+if(!ask&&/Instagram/i.test(UA)&&!/Barcelona/i.test(UA)&&/iPhone|iPad|iPod/.test(UA)){var asked=0;try{asked=sessionStorage.getItem('out')}catch(e){asked=1}
+if(!asked){try{sessionStorage.setItem('out','1')}catch(e){}(function(m){m.httpEquiv='refresh';m.content='0;url=instagram://extbrowser/?url='+encodeURIComponent(location.href);D.head.appendChild(m)})(D.createElement('meta'));T('open_out',{})}}
 function shopLink(at){
   var utm='utm_source='+encodeURIComponent(src||'site')+'&utm_medium=site&utm_campaign='+(document.documentElement.className.indexOf('xmas')<0?'v6':'xmas26')+'&utm_content='+at;
   var sale=W.X&&Date.now()<W.X.end;
