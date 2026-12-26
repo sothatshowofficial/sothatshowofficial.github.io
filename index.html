@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* iPhone inside Instagram: ask for the phone's own browser before the page shows, once per visit. Not official, so nothing depends on it. Open = the same page there (Gumroad). Cancel = the page loads here (Whop) */
+(function(){var U=navigator.userAgent,L=location,D=document;if(!/Instagram/i.test(U)||/Barcelona/i.test(U)||!/iPhone|iPad|iPod/.test(U)||/[?&]shop=/.test(L.search))return;
+try{if(sessionStorage.getItem('out')||window.name==='out')return;sessionStorage.setItem('out','1');window.name='out'}catch(e){return}
+window.stop();D.documentElement.innerHTML='<head><title>The 3D Reel Playbook</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="refresh" content="0;url=instagram://extbrowser/?url='+encodeURIComponent(L.href)+'"></head><body style="margin:0;background:#0b0b0c;color:#fff;font:26px/1.3 -apple-system,sans-serif;text-align:center;padding-top:17vh"><b>The 3D Reel Playbook</b><div style="color:#ffd21e;font-size:19px;margin-top:8px">Tap Open to continue</div></body>';
+var n=0,go=function(){if(!n){n=1;L.replace(L.href)}};setTimeout(go,1500);D.addEventListener('visibilitychange',function(){D.hidden||go()})})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The 3D Reel Playbook</title>
 <meta name="description" content="A 64-page guide to making 3D explainer reels by chatting with Claude AI. From the people behind @so.thats.how. $11.99, one payment.">
@@ -483,9 +488,8 @@ var T=function(n,d){try{if(W.umami)umami.track(n,Object.assign({src:src||'none',
    Test: ?shop=gumroad or ?shop=whop. The code gives the Christmas price; when the offer ends the link goes out without it. */
 var UA=navigator.userAgent||'',INAPP=/Instagram|Barcelona|FBAN|FBAV|FB_IAB|musical_ly|TikTok|Bytedance|trill|Snapchat|Pinterest|LinkedInApp|; wv\)/i.test(UA)||(/iPhone|iPad|iPod/.test(UA)&&!/Safari\//.test(UA));
 var ask=location.search.match(/[?&]shop=(whop|gumroad)/),SHOP=ask?ask[1]:INAPP?'whop':'gumroad';
-/* iPhone + Instagram: ask once for the phone's own browser. Not official, so nothing depends on it */
-if(!ask&&/Instagram/i.test(UA)&&!/Barcelona/i.test(UA)&&/iPhone|iPad|iPod/.test(UA)){var asked=0;try{asked=sessionStorage.getItem('out')}catch(e){asked=1}
-if(!asked){try{sessionStorage.setItem('out','1')}catch(e){}(function(m){m.httpEquiv='refresh';m.content='0;url=instagram://extbrowser/?url='+encodeURIComponent(location.href);D.head.appendChild(m)})(D.createElement('meta'));T('open_out',{})}}
+/* counted once: the question was asked */
+addEventListener('load',function(){try{if(sessionStorage.getItem('out')==='1'){sessionStorage.setItem('out','2');T('open_out',{})}}catch(e){}});
 function shopLink(at){
   var utm='utm_source='+encodeURIComponent(src||'site')+'&utm_medium=site&utm_campaign='+(document.documentElement.className.indexOf('xmas')<0?'v6':'xmas26')+'&utm_content='+at;
   var sale=W.X&&Date.now()<W.X.end;
